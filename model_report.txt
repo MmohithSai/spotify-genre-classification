@@ -1,0 +1,94 @@
+73,167 single-genre tracks, 112 genres, 16,228 primary artists  |  16,213 multi-genre held out
+random    train 58,533 / test 14,634
+by-artist train 58,617 / test 14,550
+
+==================================================================================
+MODEL COMPARISON   (fam_* = the same predictions scored against 11 genre families)
+==================================================================================
+model                       split          acc   top-3  macro F1    fam acc    fam F1  fit (s)
+chance (stratified)         random       0.009   0.034     0.008      0.100     0.087      0.2
+chance (stratified)         by-artist    0.011   0.029     0.010      0.111     0.097      0.2
+
+audio: gradient boosting    random       0.310   0.522     0.268      0.448     0.432      5.5
+audio: gradient boosting    by-artist    0.255   0.456     0.201      0.416     0.387      4.1
+
+audio: logistic regression  random       0.313   0.510     0.230      0.483     0.456     10.8
+audio: logistic regression  by-artist    0.302   0.492     0.209      0.491     0.450     10.9
+
+audio+text: logistic reg.   random       0.815   0.896     0.770      0.866     0.860     83.1
+audio+text: logistic reg.   by-artist    0.423   0.620     0.339      0.609     0.585     99.9
+
+==================================================================================
+TUNING  audio+text logistic regression (validation slice of the random split)
+==================================================================================
+  C=1.0    class_weight=None       val acc 0.797  val macro F1 0.750  (98s)
+  C=1.0    class_weight=balanced   val acc 0.791  val macro F1 0.751  (67s)
+  C=10.0   class_weight=None       val acc 0.839  val macro F1 0.796  (84s)
+  C=10.0   class_weight=balanced   val acc 0.838  val macro F1 0.794  (86s)
+  -> C=10.0, class_weight=None
+
+==================================================================================
+TUNED MODEL
+==================================================================================
+model                       split          acc   top-3  macro F1    fam acc    fam F1  fit (s)
+audio+text: tuned           random       0.856   0.920     0.821      0.897     0.893    109.1
+audio+text: tuned           by-artist    0.416   0.611     0.338      0.603     0.584     99.9
+
+==================================================================================
+HOW MUCH OF THIS IS JUST KNOWING THE ARTIST
+==================================================================================
+random split 0.856 vs unseen-artist split 0.416 -- a 0.440 drop.
+audio alone manages 0.255 on the same unseen artists, so the text features are still worth +0.161 on genuinely new artists.
+
+most-confused genre pairs (both directions summed):
+          cantopop <-> mandopop           15  (same family)
+       black-metal <-> death-metal        13  (same family)
+            guitar <-> study              13
+    minimal-techno <-> techno             12  (same family)
+           ambient <-> piano              11  (same family)
+             disco <-> synth-pop          10
+             chill <-> sad                10  (same family)
+             k-pop <-> pop-film           10
+               pop <-> pop-film           10
+              punk <-> punk-rock          10  (same family)
+               mpb <-> samba               9  (same family)
+            techno <-> trance              9  (same family)
+
+601 of 2,104 errors (29%) stay inside the right family -- i.e. mostly disagreements about the label, not the music.
+
+per-family F1:
+ functional    0.938
+latin         0.928
+metal         0.918
+classical     0.917
+electronic    0.913
+asian-pop     0.896
+roots         0.884
+pop           0.873
+world         0.871
+rock          0.848
+hiphop-rnb    0.841
+
+best genres (F1):
+ romance           0.981
+children          0.974
+honky-tonk        0.969
+tango             0.965
+detroit-techno    0.961
+iranian           0.960
+world-music       0.960
+sleep             0.955
+
+worst genres (F1):
+ reggaeton    0.500
+alt-rock     0.520
+edm          0.531
+indie-pop    0.536
+punk         0.580
+punk-rock    0.595
+dubstep      0.608
+techno       0.610
+
+multi-genre tracks (16,213, mean 2.5 labels): prediction is one of the track's genres 63.6% of the time (baseline.py: 17.7%), and in one of their families 76.6%.
+
+wrote model.joblib (73,167 tracks, 112 genres)

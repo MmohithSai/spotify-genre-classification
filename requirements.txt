@@ -1,0 +1,8 @@
+pandas==2.2.3
+numpy==2.2.2
+scikit-learn==1.7.2
+matplotlib==3.11.1
+seaborn
+pyarrow
+kagglehub
+joblib==1.5.2

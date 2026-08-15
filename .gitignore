@@ -1,0 +1,8 @@
+.claude/
+__pycache__/
+*.pyc
+.venv/
+
+# regenerable: clean.py downloads from kagglehub, model.py fits the model
+clean.parquet
+model.joblib

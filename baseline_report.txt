@@ -1,0 +1,43 @@
+﻿73,167 single-genre tracks, 112 genres (72-998 per genre)
+train 58,533 / test 14,634
+
+model                      acc   top-3  macro F1  fit (s)
+chance (stratified)      0.009   0.034     0.008      0.0
+logistic regression      0.246   0.431     0.169     16.0
+gradient boosting        0.244   0.433     0.217      8.3
+
+most-confused genre pairs (both directions summed):
+     chicago-house <-> detroit-techno     63
+          cantopop <-> mandopop           44
+       heavy-metal <-> metalcore          37
+          children <-> kids               36
+       black-metal <-> death-metal        35
+           ambient <-> new-age            34
+    detroit-techno <-> minimal-techno     33
+           romance <-> tango              32
+       black-metal <-> grindcore          32
+     chicago-house <-> minimal-techno     30
+       death-metal <-> grindcore          30
+    minimal-techno <-> techno             29
+
+best genres (F1):
+ comedy           0.650
+sleep            0.645
+grindcore        0.619
+study            0.591
+classical        0.559
+drum-and-bass    0.517
+romance          0.455
+tango            0.453
+
+worst genres (F1):
+ reggae       0.000
+metal        0.013
+reggaeton    0.022
+alt-rock     0.030
+indie-pop    0.036
+garage       0.038
+hard-rock    0.038
+punk         0.042
+
+multi-genre tracks (16,213): prediction is one of the track's genres 17.7% of the time (mean 2.5 labels each)

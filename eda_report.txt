@@ -1,0 +1,292 @@
+﻿python : Matplotlib is building the font cache; this may take a moment.
+At line:1 char:302
++ ... putRendering = 'PlainText' } catch {} } }; python eda.py 2>&1 | Tee-O ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Matplotlib is b... take a moment.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+======================================================================
+1. SHAPE / DTYPES / MISSING
+======================================================================
+rows=114,000  cols=20  mem=52.1 MB
+track_id             object
+artists              object
+album_name           object
+track_name           object
+popularity            int64
+duration_ms           int64
+explicit               bool
+danceability        float64
+energy              float64
+key                   int64
+loudness            float64
+mode                  int64
+speechiness         float64
+acousticness        float64
+instrumentalness    float64
+liveness            float64
+valence             float64
+tempo               float64
+time_signature        int64
+track_genre          object
+
+missing: {'artists': 1, 'album_name': 1, 'track_name': 1}
+
+nunique:
+ track_id            89741
+artists             31437
+album_name          46589
+track_name          73608
+popularity            101
+duration_ms         50697
+explicit                2
+danceability         1174
+energy               2083
+key                    12
+loudness            19480
+mode                    2
+speechiness          1489
+acousticness         5061
+instrumentalness     5346
+liveness             1722
+valence              1790
+tempo               45653
+time_signature          5
+track_genre           114
+
+======================================================================
+2. DUPLICATES
+======================================================================
+fully identical rows      : 450
+duplicate track_id        : 24,259 (89,741 unique of 114,000)
+tracks in >1 genre        : 16,299
+dup on ['track_name', 'artists', 'album_name', 'track_genre']: 920
+
+example multi-genre track:
+              track_id                               track_name           artists track_genre  popularity
+001APMDOl3qtx1526T11n1                                   Better Pink Sweat$;Kirby       chill           0
+001APMDOl3qtx1526T11n1                                   Better Pink Sweat$;Kirby        soul           0
+001YQlnDSduXd5LgBd66gT El Tiempo Es Dinero - Remasterizado 2007       Soda Stereo   punk-rock          38
+001YQlnDSduXd5LgBd66gT El Tiempo Es Dinero - Remasterizado 2007       Soda Stereo         ska          38
+
+======================================================================
+3. DATA-QUALITY FLAGS
+======================================================================
+duration_ms == 0                     1  ( 0.00%)
+duration < 30s                      17  ( 0.01%)
+duration > 10min                   603  ( 0.53%)
+tempo == 0                         157  ( 0.14%)
+time_signature not in 3/4/5      1,136  ( 1.00%)
+loudness > 0 dB                     90  ( 0.08%)
+popularity == 0                 16,020  (14.05%)
+
+======================================================================
+4. NUMERIC SUMMARY
+======================================================================
+                     count        mean         std     min         1%         25%         50%         75%         99%          max    skew
+popularity        114000.0      33.239      22.305   0.000      0.000      17.000      35.000      50.000      80.000      100.000   0.046
+duration_ms       114000.0  228029.153  107297.713   0.000  64652.900  174066.000  212906.000  261506.000  530907.660  5237295.000  11.195
+danceability      114000.0       0.567       0.174   0.000      0.134       0.456       0.580       0.695       0.901        0.985  -0.399
+energy            114000.0       0.641       0.252   0.000      0.031       0.472       0.685       0.854       0.993        1.000  -0.597
+loudness          114000.0      -8.259       5.029 -49.531    -27.788     -10.013      -7.004      -5.003      -1.634        4.532  -2.007
+speechiness       114000.0       0.085       0.106   0.000      0.025       0.036       0.049       0.084       0.507        0.965   4.648
+acousticness      114000.0       0.315       0.333   0.000      0.000       0.017       0.169       0.598       0.992        0.996   0.727
+instrumentalness  114000.0       0.156       0.310   0.000      0.000       0.000       0.000       0.049       0.955        1.000   1.734
+liveness          114000.0       0.214       0.190   0.000      0.041       0.098       0.132       0.273       0.946        1.000   2.106
+valence           114000.0       0.474       0.259   0.000      0.035       0.260       0.464       0.683       0.965        0.995   0.115
+tempo             114000.0     122.148      29.978   0.000     66.204      99.219     122.017     140.071     194.000      243.372   0.232
+
+======================================================================
+5. CATEGORICAL / DISCRETE
+======================================================================
+genres: 114  -> tracks per genre: [1000]
+
+explicit: 8.6% True
+mode (1=major): 63.8% major
+
+time_signature:
+ time_signature
+4    101843
+3      9195
+5      1826
+1       973
+0       163
+
+top 10 artists by track count:
+ artists
+J Balvin                   510
+Bad Bunny                  416
+Daddy Yankee               375
+Wolfgang Amadeus Mozart    354
+Feid                       348
+George Jones               343
+Pritam                     333
+Arijit Singh               305
+ILLENIUM                   298
+The Beatles                280
+
+======================================================================
+6. POPULARITY
+======================================================================
+count    114000.00
+mean         33.24
+std          22.31
+min           0.00
+25%          17.00
+50%          35.00
+75%          50.00
+max         100.00
+
+zero-popularity tracks: 16,020 (14.1%)
+
+top 10 genres by mean popularity:
+               mean  median    std
+track_genre                      
+pop-film     59.28    60.0  10.25
+k-pop        56.90    60.0  16.95
+chill        53.65    57.0  14.95
+sad          52.38    54.0  11.49
+grunge       49.59    55.0  18.49
+indian       49.54    49.0  11.35
+anime        48.77    50.0  11.81
+emo          48.13    51.0  17.59
+sertanejo    47.87    47.0   3.94
+pop          47.58    66.0  34.04
+
+bottom 10:
+                  mean  median    std
+track_genre                         
+iranian          2.21     0.0   4.17
+romance          3.24     0.0   6.30
+latin            8.30     0.0  21.96
+detroit-techno  11.17     8.0   8.95
+chicago-house   12.34    10.0   9.58
+classical       13.06     3.0  18.09
+jazz            13.63     0.0  23.18
+grindcore       14.62    14.0   4.50
+kids            14.89    12.0   9.24
+idm             15.77    12.0  10.27
+
+======================================================================
+7. CORRELATIONS (numeric vs numeric)
+======================================================================
+                  popularity  duration_ms  danceability  energy  loudness  speechiness  acousticness  instrumentalness  liveness  valence  tempo
+popularity              1.00        -0.01          0.04    0.00      0.05        -0.04         -0.03             -0.10     -0.01    -0.04   0.01
+duration_ms            -0.01         1.00         -0.07    0.06     -0.00        -0.06         -0.10              0.12      0.01    -0.15   0.02
+danceability            0.04        -0.07          1.00    0.13      0.26         0.11         -0.17             -0.19     -0.13     0.48  -0.05
+energy                  0.00         0.06          0.13    1.00      0.76         0.14         -0.73             -0.18      0.18     0.26   0.25
+loudness                0.05        -0.00          0.26    0.76      1.00         0.06         -0.59             -0.43      0.08     0.28   0.21
+speechiness            -0.04        -0.06          0.11    0.14      0.06         1.00         -0.00             -0.09      0.21     0.04   0.02
+acousticness           -0.03        -0.10         -0.17   -0.73     -0.59        -0.00          1.00              0.10     -0.02    -0.11  -0.21
+instrumentalness       -0.10         0.12         -0.19   -0.18     -0.43        -0.09          0.10              1.00     -0.08    -0.32  -0.05
+liveness               -0.01         0.01         -0.13    0.18      0.08         0.21         -0.02             -0.08      1.00     0.02   0.00
+valence                -0.04        -0.15          0.48    0.26      0.28         0.04         -0.11             -0.32      0.02     1.00   0.08
+tempo                   0.01         0.02         -0.05    0.25      0.21         0.02         -0.21             -0.05      0.00     0.08   1.00
+
+strongest pairs:
+ energy            loudness            0.762
+                  acousticness       -0.734
+loudness          acousticness       -0.590
+danceability      valence             0.477
+loudness          instrumentalness   -0.433
+instrumentalness  valence            -0.324
+loudness          valence             0.280
+danceability      loudness            0.259
+
+correlation with popularity:
+ instrumentalness   -0.095
+loudness            0.050
+speechiness        -0.045
+valence            -0.041
+danceability        0.035
+acousticness       -0.025
+tempo               0.013
+duration_ms        -0.007
+liveness           -0.005
+energy              0.001
+
+======================================================================
+8. POPULARITY vs FEATURE DECILES (non-linear check)
+======================================================================
+
+duration_ms:
+ duration_ms
+(-0.001, 140080.0]       29.80
+(140080.0, 164953.8]     31.88
+(164953.8, 182493.0]     32.82
+(182493.0, 197871.4]     33.23
+(197871.4, 212906.0]     34.67
+(212906.0, 229426.0]     35.75
+(229426.0, 249000.0]     34.81
+(249000.0, 276786.0]     34.80
+(276786.0, 327773.0]     34.49
+(327773.0, 5237295.0]    30.15
+
+instrumentalness:
+ instrumentalness
+(-0.001, 4.13e-06]      34.45
+(4.13e-06, 4.16e-05]    34.62
+(4.16e-05, 0.000524]    34.00
+(0.000524, 0.00935]     34.83
+(0.00935, 0.227]        32.64
+(0.227, 0.833]          30.27
+(0.833, 1.0]            28.19
+
+energy:
+ energy
+(-0.001, 0.267]    29.31
+(0.267, 0.416]     33.35
+(0.416, 0.52]      35.98
+(0.52, 0.606]      34.74
+(0.606, 0.685]     35.46
+(0.685, 0.752]     34.74
+(0.752, 0.822]     33.71
+(0.822, 0.883]     32.55
+(0.883, 0.941]     32.62
+(0.941, 1.0]       29.89
+
+acousticness:
+ acousticness
+(-0.001, 0.000948]     29.76
+(0.000948, 0.00799]    32.71
+(0.00799, 0.0306]      33.95
+(0.0306, 0.0832]       34.15
+(0.0832, 0.169]        32.98
+(0.169, 0.306]         35.39
+(0.306, 0.494]         36.79
+(0.494, 0.695]         35.71
+(0.695, 0.867]         33.12
+(0.867, 0.996]         27.82
+
+loudness:
+ loudness
+(-49.532, -14.168]    28.54
+(-14.168, -11.013]    32.21
+(-11.013, -9.235]     34.10
+(-9.235, -8.001]      34.28
+(-8.001, -7.004]      34.83
+(-7.004, -6.149]      34.38
+(-6.149, -5.383]      33.37
+(-5.383, -4.592]      34.42
+(-4.592, -3.679]      32.29
+(-3.679, 4.532]       33.96
+
+======================================================================
+9. EXPLICIT / MODE EFFECT
+======================================================================
+          popularity  danceability  energy  speechiness
+explicit                                               
+False         32.938         0.560   0.634        0.075
+True          36.454         0.636   0.721        0.191
+
+by mode:
+       popularity  valence  energy
+mode                             
+0         33.651    0.467   0.668
+1         33.004    0.478   0.627
+
+======================================================================
+10. WRITING FIGURES
+======================================================================
+saved 5 figures to C:\Users\mmohi\Desktop\ML\figures
